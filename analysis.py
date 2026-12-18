@@ -75,3 +75,24 @@ print(df.groupby("yil")["precipitation"].sum().round(0))
 print("\n=== Veride fark ettiğim tuhaflık ===")
 tuhaf = df[(df["weather"] == "sun") & (df["precipitation"] > 0)]
 print(f"'sun' (güneşli) etiketli ama yağış ölçülmüş gün sayısı: {len(tuhaf)}")
+
+# ---------------------------------------------------------------
+# 4. Grafikler
+# ---------------------------------------------------------------
+plt.figure(figsize=(9, 4.5))
+plt.plot(AY_ADLARI, aylik["ort_sicaklik"], marker="o", color="tomato")
+plt.title("Aylara Göre Ortalama Sıcaklık")
+plt.ylabel("°C")
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.savefig("figures/01_aylik_sicaklik.png", dpi=120)
+plt.close()
+
+plt.figure(figsize=(9, 4.5))
+plt.bar(AY_ADLARI, aylik["toplam_yagis"], color="steelblue")
+plt.title("Aylara Göre Ortalama Toplam Yağış")
+plt.ylabel("mm")
+plt.grid(axis="y", alpha=0.3)
+plt.tight_layout()
+plt.savefig("figures/02_aylik_yagis.png", dpi=120)
+plt.close()
