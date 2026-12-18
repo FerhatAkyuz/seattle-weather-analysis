@@ -55,3 +55,16 @@ print(f"En soğuk gün:  {en_soguk['date'].date()}  ({en_soguk['temp_min']} °C)
 print("\n=== Soru 4: En çok yağmur yağan gün ===")
 en_yagisli = df.loc[df["precipitation"].idxmax()]
 print(f"{en_yagisli['date'].date()}  ({en_yagisli['precipitation']} mm)")
+
+print("\n=== Soru 5: Aylara göre ortalamalar ===")
+aylik = df.groupby("ay").agg(
+    ort_sicaklik=("ort_sicaklik", "mean"),
+    toplam_yagis=("precipitation", "sum"),
+    yagisli_gun_orani=("yagisli_mi", "mean"),
+)
+aylik["toplam_yagis"] = aylik["toplam_yagis"] / df["yil"].nunique()  # yıllık ortalama
+aylik["yagisli_gun_orani"] = aylik["yagisli_gun_orani"] * 100
+aylik.index = AY_ADLARI
+print(aylik.round(1))
+print(f"\nEn yağışlı ay: {aylik['toplam_yagis'].idxmax()}")
+print(f"En kurak ay:   {aylik['toplam_yagis'].idxmin()}")
