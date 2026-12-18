@@ -45,3 +45,13 @@ print(f"Yağışlı gün oranı: %{yagisli_oran:.1f}")
 
 print("\n=== Soru 2: Hava tiplerinin dağılımı ===")
 print(df["weather"].value_counts())
+
+print("\n=== Soru 3: En sıcak ve en soğuk gün ===")
+en_sicak = df.loc[df["temp_max"].idxmax()]
+en_soguk = df.loc[df["temp_min"].idxmin()]
+print(f"En sıcak gün:  {en_sicak['date'].date()}  ({en_sicak['temp_max']} °C)")
+print(f"En soğuk gün:  {en_soguk['date'].date()}  ({en_soguk['temp_min']} °C)")
+
+print("\n=== Soru 4: En çok yağmur yağan gün ===")
+en_yagisli = df.loc[df["precipitation"].idxmax()]
+print(f"{en_yagisli['date'].date()}  ({en_yagisli['precipitation']} mm)")
