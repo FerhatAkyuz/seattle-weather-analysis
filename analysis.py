@@ -27,3 +27,11 @@ print(df.isnull().sum())
 
 print("\n=== Temel istatistikler ===")
 print(df.describe().round(1))
+
+# ---------------------------------------------------------------
+# 2. Yeni sütunlar ekle
+# ---------------------------------------------------------------
+df["yil"] = df["date"].dt.year
+df["ay"] = df["date"].dt.month
+df["ort_sicaklik"] = (df["temp_max"] + df["temp_min"]) / 2
+df["yagisli_mi"] = df["precipitation"] > 0
