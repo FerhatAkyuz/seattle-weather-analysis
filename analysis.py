@@ -35,3 +35,13 @@ df["yil"] = df["date"].dt.year
 df["ay"] = df["date"].dt.month
 df["ort_sicaklik"] = (df["temp_max"] + df["temp_min"]) / 2
 df["yagisli_mi"] = df["precipitation"] > 0
+
+# ---------------------------------------------------------------
+# 3. Sorular ve cevaplar
+# ---------------------------------------------------------------
+print("\n=== Soru 1: Günlerin yüzde kaçı yağışlı? ===")
+yagisli_oran = df["yagisli_mi"].mean() * 100
+print(f"Yağışlı gün oranı: %{yagisli_oran:.1f}")
+
+print("\n=== Soru 2: Hava tiplerinin dağılımı ===")
+print(df["weather"].value_counts())
