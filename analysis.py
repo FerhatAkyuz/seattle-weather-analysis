@@ -68,3 +68,10 @@ aylik.index = AY_ADLARI
 print(aylik.round(1))
 print(f"\nEn yağışlı ay: {aylik['toplam_yagis'].idxmax()}")
 print(f"En kurak ay:   {aylik['toplam_yagis'].idxmin()}")
+
+print("\n=== Soru 6: Yıllara göre toplam yağış (mm) ===")
+print(df.groupby("yil")["precipitation"].sum().round(0))
+
+print("\n=== Veride fark ettiğim tuhaflık ===")
+tuhaf = df[(df["weather"] == "sun") & (df["precipitation"] > 0)]
+print(f"'sun' (güneşli) etiketli ama yağış ölçülmüş gün sayısı: {len(tuhaf)}")
